@@ -1,0 +1,28 @@
+\begin{figure*}
+    \centering
+    \begin{subfigure}[b]{0.25\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{oncomx_confusion_matrices_top_f1_overall.png}
+        \caption{\centering \textbf{Top F1 (Overall)}\\
+        3-Shot AQ \& 3-Shot NAQ (with DNA Rule)\\ Llama-3.3-70B-Instruct}
+        \label{fig:cm-top-f1-overall-oncomx}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.25\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{oncomx_confusion_matrices_top_aq.png}
+        \caption{\centering \textbf{Top AQ}\\
+        5-Shot AQ \& 5-Shot NAQ (with DNA Rule)\\ Qwen3.5-27B}
+        \label{fig:cm-top-aq-oncomx}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.25\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{oncomx_confusion_matrices_top_naq.png}
+        \caption{\centering \textbf{Top NAQ}\\
+        0-Shot AQ \& 5-Shot NAQ (with DNA Rule)\\ Llama-3.3-70B-Instruct}
+        \label{fig:cm-top-naq-oncomx}
+    \end{subfigure}
+    \caption{ScienceBenchmark (OncoMX) Dev and NAQ dataset as binary detection task: Best configurations as confusion matrices. AQ: Answerable Questions, NAQ: Non-Answerable Questions. Cell values are the mean $\pm$ standard error of the mean over three runs (Qwen3.5-27B: single run).}
+    \label{fig:confusion-matrices-oncomx}
+\end{figure*}

@@ -1,0 +1,12 @@
+pandas
+numpy
+tqdm
+simplejson
+python-dotenv
+ollama
+requests
+httpx
+pydantic
+psycopg2-binary
+sentence-transformers
+scikit-learn

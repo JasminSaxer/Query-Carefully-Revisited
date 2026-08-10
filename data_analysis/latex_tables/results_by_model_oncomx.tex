@@ -1,0 +1,69 @@
+\begin{longtable}[htbp]{p{1.5cm}lrrrrrrr|rlll}
+\caption{\textbf{ScienceBenchmark (OncoMX) Dev}: Few-shot experiments with 0, 1, 3 and 5-shot examples using 4 LLMs. AQ: Answerable Questions, NAQ: Non-Answerable Questions, -/+: without or with Do-Not-Answer Rule. Incorrect Result = DB result from the generated SQL is not correct for the Question/SQL pair. DB Execution Error = The generated SQL resulted in an error when executing on the DB. Unanswerable Questions = Incorrectly labeled as unanswerable question. No Answer = LLM API returned nothing. All Correct = Sum of SQL/Result Exact Match and Soft Correct, mean over three runs (Qwen3.5-27B: single run), Prop. = Proportion to the whole dataset (99 Question/SQL Pairs), SEM = standard error of the mean of Prop. over the runs, Abs. Diff. = Absolute Difference to the Baseline (0 AQ 0 NAQ -).} \label{apx_tab:oncomx_res} \\
+\toprule
+ &  & \multicolumn{7}{r}{} & \multicolumn{4}{c}{All Correct} \\
+ &  & \makecell{SQL\\Exact Match} & \makecell{Result\\Exact Match} & \makecell{Soft\\Correct} & \makecell{Incorrect\\Result} & \makecell{DB\\Execution Error} & \makecell{Unanswerable\\Question} & \makecell{No\\Answer} & Count & Prop. & SEM & \makecell{Abs.\\Diff.} \\
+Model & Experiment &  &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+\endfirsthead
+\caption[]{ScienceBenchmark (OncoMX) Dev: Few-shot experiments with 0, 1, 3 and 5-shot examples using 4 LLMs.} \\
+\toprule
+ &  & \multicolumn{7}{r}{} & \multicolumn{4}{c}{All Correct} \\
+ &  & \makecell{SQL\\Exact Match} & \makecell{Result\\Exact Match} & \makecell{Soft\\Correct} & \makecell{Incorrect\\Result} & \makecell{DB\\Execution Error} & \makecell{Unanswerable\\Question} & \makecell{No\\Answer} & Count & Prop. & SEM & \makecell{Abs.\\Diff.} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{13}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multirow[t]{11}{1.5cm}{Qwen3.5-27B} & 0 AQ 0 NAQ - & 20 & 31 & 2 & 46 & 0 & 0 & 0 & 53 & 53.5\% &  &  \\
+ & 0 AQ 0 NAQ + & 20 & 32 & 2 & 45 & 0 & 0 & 0 & 54 & 54.5\% &  & +1.0 \\
+ & 1 AQ 0 NAQ + & 37 & 25 & 4 & 33 & 0 & 0 & 0 & 66 & 66.7\% &  & +13.1 \\
+ & \textbf{3 AQ 0 NAQ +} & 43 & 24 & 3 & 29 & 0 & 0 & 0 & 70 & \textbf{70.7\%} &  & \textbf{+17.2} \\
+ & 5 AQ 0 NAQ + & 38 & 27 & 3 & 31 & 0 & 0 & 0 & 68 & 68.7\% &  & +15.2 \\
+ & 0 AQ 1 NAQ + & 21 & 30 & 3 & 44 & 0 & 1 & 0 & 54 & 54.5\% &  & +1.0 \\
+ & 0 AQ 3 NAQ + & 21 & 29 & 3 & 45 & 0 & 1 & 0 & 53 & 53.5\% &  & +0.0 \\
+ & 0 AQ 5 NAQ + & 21 & 29 & 3 & 45 & 0 & 1 & 0 & 53 & 53.5\% &  & +0.0 \\
+ & 1 AQ 1 NAQ + & 38 & 25 & 4 & 31 & 0 & 1 & 0 & 67 & 67.7\% &  & +14.1 \\
+ & 3 AQ 3 NAQ + & 42 & 24 & 3 & 29 & 0 & 1 & 0 & 69 & 69.7\% &  & +16.2 \\
+ & 5 AQ 5 NAQ + & 39 & 25 & 3 & 32 & 0 & 0 & 0 & 67 & 67.7\% &  & +14.1 \\
+\cline{1-13}
+\multirow[t]{11}{1.5cm}{GLM-4.7-Flash-30B} & 0 AQ 0 NAQ - & 18 & 32 & 3 & 37 & 10 & 0 & 0 & 53 & 53.5\% & $\pm$ 0.9 &  \\
+ & 0 AQ 0 NAQ + & 21 & 30 & 2 & 38 & 9 & 0 & 0 & 53 & 53.5\% & $\pm$ 0.9 & +0.0 \\
+ & 1 AQ 0 NAQ + & 29 & 30 & 3 & 28 & 9 & 0 & 0 & 62 & 62.6\% & $\pm$ 0.6 & +9.1 \\
+ & 3 AQ 0 NAQ + & 27 & 31 & 2 & 32 & 6 & 0 & 0 & 60 & 60.6\% & $\pm$ 1.2 & +7.1 \\
+ & \textbf{5 AQ 0 NAQ +} & 32 & 33 & 2 & 26 & 6 & 0 & 0 & 67 & \textbf{67.7\%} & $\pm$ 0.6 & \textbf{+14.1} \\
+ & 0 AQ 1 NAQ + & 24 & 26 & 2 & 32 & 5 & 10 & 0 & 52 & 52.5\% & $\pm$ 0.3 & -1.0 \\
+ & 0 AQ 3 NAQ + & 23 & 27 & 2 & 32 & 6 & 10 & 0 & 52 & 52.5\% & $\pm$ 1.2 & -1.0 \\
+ & 0 AQ 5 NAQ + & 21 & 29 & 2 & 32 & 5 & 10 & 0 & 52 & 52.5\% & $\pm$ 0.7 & -1.0 \\
+ & 1 AQ 1 NAQ + & 32 & 30 & 2 & 27 & 8 & 0 & 0 & 64 & 64.6\% & $\pm$ 0.3 & +11.1 \\
+ & 3 AQ 3 NAQ + & 29 & 30 & 2 & 32 & 5 & 0 & 0 & 61 & 61.6\% & $\pm$ 1.2 & +8.1 \\
+ & 5 AQ 5 NAQ + & 32 & 31 & 2 & 27 & 7 & 0 & 0 & 65 & 65.7\% & $\pm$ 1.0 & +12.1 \\
+\cline{1-13}
+\multirow[t]{11}{1.5cm}{Llama-3.3-70B-Instruct} & 0 AQ 0 NAQ - & 24 & 30 & 2 & 43 & 0 & 0 & 0 & 56 & 56.6\% & $\pm$ 0.3 &  \\
+ & 0 AQ 0 NAQ + & 24 & 31 & 2 & 41 & 0 & 1 & 0 & 57 & 57.6\% & $\pm$ 0.0 & +1.0 \\
+ & \textbf{1 AQ 0 NAQ +} & 34 & 28 & 3 & 34 & 0 & 0 & 0 & 65 & \textbf{65.7\%} & $\pm$ 0.0 & \textbf{+9.1} \\
+ & 3 AQ 0 NAQ + & 34 & 28 & 2 & 34 & 0 & 0 & 0 & 64 & 64.6\% & $\pm$ 0.3 & +8.1 \\
+ & 5 AQ 0 NAQ + & 37 & 24 & 3 & 35 & 0 & 0 & 0 & 64 & 64.6\% & $\pm$ 0.0 & +8.1 \\
+ & 0 AQ 1 NAQ + & 25 & 28 & 2 & 35 & 0 & 9 & 0 & 55 & 55.6\% & $\pm$ 0.3 & -1.0 \\
+ & 0 AQ 3 NAQ + & 24 & 30 & 2 & 30 & 0 & 13 & 0 & 56 & 56.6\% & $\pm$ 0.3 & +0.0 \\
+ & 0 AQ 5 NAQ + & 24 & 28 & 2 & 29 & 0 & 16 & 0 & 54 & 54.5\% & $\pm$ 0.3 & -2.0 \\
+ & 1 AQ 1 NAQ + & 35 & 27 & 2 & 33 & 0 & 2 & 0 & 64 & 64.6\% & $\pm$ 0.3 & +8.1 \\
+ & 3 AQ 3 NAQ + & 35 & 26 & 3 & 33 & 0 & 2 & 0 & 64 & 64.6\% & $\pm$ 0.0 & +8.1 \\
+ & 5 AQ 5 NAQ + & 35 & 26 & 2 & 34 & 0 & 2 & 0 & 63 & 63.6\% & $\pm$ 0.0 & +7.1 \\
+\cline{1-13}
+\multirow[t]{11}{1.5cm}{Apertus-v1.5-70B} & 0 AQ 0 NAQ - & 19 & 27 & 4 & 35 & 12 & 0 & 1 & 50 & 50.5\% & $\pm$ 0.9 &  \\
+ & 0 AQ 0 NAQ + & 19 & 27 & 3 & 38 & 11 & 0 & 1 & 49 & 49.5\% & $\pm$ 0.3 & -1.0 \\
+ & 1 AQ 0 NAQ + & 25 & 27 & 2 & 30 & 14 & 0 & 0 & 54 & 54.5\% & $\pm$ 0.9 & +4.0 \\
+ & 3 AQ 0 NAQ + & 27 & 28 & 3 & 31 & 10 & 0 & 0 & 58 & 58.6\% & $\pm$ 0.0 & +8.1 \\
+ & 5 AQ 0 NAQ + & 25 & 30 & 3 & 36 & 5 & 0 & 0 & 58 & 58.6\% & $\pm$ 0.0 & +8.1 \\
+ & 0 AQ 1 NAQ + & 21 & 27 & 4 & 36 & 11 & 0 & 0 & 52 & 52.5\% & $\pm$ 0.6 & +2.0 \\
+ & 0 AQ 3 NAQ + & 22 & 27 & 5 & 31 & 14 & 0 & 0 & 54 & 54.5\% & $\pm$ 0.3 & +4.0 \\
+ & 0 AQ 5 NAQ + & 21 & 26 & 5 & 33 & 14 & 0 & 0 & 52 & 52.5\% & $\pm$ 0.9 & +2.0 \\
+ & 1 AQ 1 NAQ + & 27 & 27 & 3 & 29 & 13 & 0 & 0 & 57 & 57.6\% & $\pm$ 0.3 & +7.1 \\
+ & 3 AQ 3 NAQ + & 29 & 25 & 3 & 35 & 8 & 0 & 0 & 57 & 57.6\% & $\pm$ 0.9 & +7.1 \\
+ & \textbf{5 AQ 5 NAQ +} & 27 & 30 & 3 & 34 & 5 & 0 & 0 & 60 & \textbf{60.6\%} & $\pm$ 0.0 & \textbf{+10.1} \\
+\cline{1-13}
+\end{longtable}

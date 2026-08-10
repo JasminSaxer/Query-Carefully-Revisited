@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\caption{\textbf{SM3-Text-to-Query Dev Sample and NAQ Dataset}: SQL correction attempts and their final result of the SM3-Text-to-Query Dev Sample dataset. 5-shot experiments of our system using 4 LLMs. Answerable (AQ) and non-answerable questions (NAQ). Counts are the mean per run $\pm$ standard error of the mean (SEM) over three runs (Qwen3.5-27B: single run, no SEM). Only non-zero counts are shown.}
+\label{tab:error_correction_loop_sm3}
+\begin{tabular}{llllrl}
+\toprule
+ &  &  & Final Result & Count & SEM \\
+Dataset & SQL Correction Attempts & Model &  &  &  \\
+\midrule
+\multirow[t]{10}{*}{NAQ} & \multirow[t]{3}{*}{1} & Qwen3.5-27B & returned an SQL & 3.0 &  \\
+ &  & GLM-4.7-Flash-30B & returned an SQL & 6.7 & $\pm$ 0.9 \\
+ &  & Apertus-v1.5-70B & returned an SQL & 13.0 & $\pm$ 0.0 \\
+\cline{2-6}
+ & \multirow[t]{4}{*}{2} & Qwen3.5-27B & Correctly Marked Unanswerable & 1.0 &  \\
+ &  & Qwen3.5-27B & returned an SQL & 2.0 &  \\
+ &  & GLM-4.7-Flash-30B & returned an SQL & 0.3 & $\pm$ 0.3 \\
+ &  & Apertus-v1.5-70B & returned an SQL & 6.0 & $\pm$ 0.0 \\
+\cline{2-6}
+ & \multirow[t]{3}{*}{3} & Qwen3.5-27B & DB Execution Error & 2.0 &  \\
+ &  & GLM-4.7-Flash-30B & DB Execution Error & 6.0 & $\pm$ 0.6 \\
+ &  & Apertus-v1.5-70B & DB Execution Error & 13.0 & $\pm$ 0.0 \\
+\cline{1-6} \cline{2-6}
+\bottomrule
+\end{tabular}
+\end{table}

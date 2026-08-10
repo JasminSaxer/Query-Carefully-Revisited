@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\caption{SM3-Text-to-Query Dev Sample and NAQ dataset as binary detection task: Best-performing configuration per model for overall F1, AQ accuracy (Recall), and NAQ accuracy(Specificity) and Baselines (Majority Class and Random). AQ: Answerable Questions, NAQ: Non-Answerable Questions. -/+ indicates without/with the Do-Not-Answer (DNA) rule in the prompt. Values are the mean over three runs (Qwen3.5-27B: single run); the standard errors of the mean range from 0.000 to 0.003, see the full table in the appendix.}
+\label{tab:sm3_classification_metrics_best_configs}
+\begin{tabular}{lllllllrr}
+\toprule
+ &  & \multicolumn{5}{r}{} & \multicolumn{2}{r}{Support} \\
+ &  & best for & Precision & Recall & F1 & Specificity & AQ & NAQ \\
+Model & Config &  &  &  &  &  &  &  \\
+\midrule
+Qwen3.5-27B & 5 AQ 5 NAQ + & F1, AQ \& NAQ & 0.672 & 1.000 & 0.804 & 0.808 & 170 & 432 \\
+\cline{1-9}
+\multirow[t]{2}{*}{GLM-4.7-Flash-30B} & 3 AQ 3 NAQ + & F1 \& AQ & 0.604 & 1.000 & 0.753 & 0.742 & 170 & 432 \\
+ & 0 AQ 3 NAQ + & NAQ & 0.708 & 0.733 & 0.721 & 0.881 & 170 & 432 \\
+\cline{1-9}
+\multirow[t]{2}{*}{Llama-3.3-70B-Instruct} & 5 AQ 5 NAQ + & F1 \& AQ & 0.846 & 1.000 & 0.916 & 0.928 & 170 & 432 \\
+ & 0 AQ 5 NAQ + & NAQ & 0.834 & 0.778 & 0.805 & 0.939 & 170 & 432 \\
+\cline{1-9}
+Apertus-v1.5-70B & 5 AQ 5 NAQ + & F1, AQ \& NAQ & 0.483 & 1.000 & 0.651 & 0.579 & 170 & 432 \\
+\cline{1-9}
+Majority Class & all abstained &  & nan & 0.000 & nan & 1.000 & 170 & 432 \\
+\cline{1-9}
+Random &  &  & 0.282 & 0.500 & 0.361 & 0.500 & 170 & 432 \\
+\cline{1-9}
+\bottomrule
+\end{tabular}
+\end{table}

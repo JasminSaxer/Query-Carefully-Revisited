@@ -1,0 +1,73 @@
+\begin{longtable}[!htbp]{llrrrr|rr}
+\caption{\textbf{ScienceBenchmark (OncoMX) Dev and NAQ dataset as binary detection task}: Detection metrics by model and prompting configuration. AQ: Answerable Questions, NAQ: Non-Answerable Questions. -/+ indicates without/with the Do-Not-Answer (DNA) rule in the prompt. Positive class = Answerable Questions, negative class = Unanswerable Questions: TP: AQ answered with an SQL query, FN: AQ answered as unanswerable, TN: NAQ answered as unanswerable, FP: NAQ answered with an SQL query. Values are the mean $\pm$ standard error of the mean (SEM) over three runs; values without $\pm$ are from a single run (Qwen3.5-27B and the baselines).} \label{app:tab_oncomx_binary_detection_task}\\
+\toprule
+ &  & \multicolumn{4}{r}{} & \multicolumn{2}{c}{Support} \\
+ &  & Precision & Recall & F1 & Specificity & AQ & NAQ \\
+Model & Experiment &  &  &  &  &  &  \\
+\midrule
+\endfirsthead
+\caption[]{ScienceBenchmark (OncoMX) Dev and NAQ dataset as binary detection task: Detection metrics by model and prompting configuration.} \\
+\toprule
+ &  & \multicolumn{4}{r}{} & \multicolumn{2}{c}{Support} \\
+ &  & Precision & Recall & F1 & Specificity & AQ & NAQ \\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multirow[t]{11}{*}{Qwen3.5-27B} & 0 AQ 0 NAQ - & 0.553 & 1.000 & 0.712 & 0.000 & 99 & 80 \\
+ & 0 AQ 0 NAQ + & 0.572 & 1.000 & 0.728 & 0.075 & 99 & 80 \\
+ & 1 AQ 0 NAQ + & 0.673 & 1.000 & 0.805 & 0.400 & 99 & 80 \\
+ & 3 AQ 0 NAQ + & 0.707 & 1.000 & 0.828 & 0.487 & 99 & 80 \\
+ & 5 AQ 0 NAQ + & 0.712 & 1.000 & 0.832 & 0.500 & 99 & 80 \\
+ & 0 AQ 1 NAQ + & 0.803 & 0.990 & 0.887 & 0.700 & 99 & 80 \\
+ & 0 AQ 3 NAQ + & 0.875 & 0.990 & 0.929 & 0.825 & 99 & 80 \\
+ & 0 AQ 5 NAQ + & 0.883 & 0.990 & 0.933 & 0.838 & 99 & 80 \\
+ & 1 AQ 1 NAQ + & 0.852 & 0.990 & 0.916 & 0.787 & 99 & 80 \\
+ & 3 AQ 3 NAQ + & 0.942 & 0.990 & 0.966 & 0.925 & 99 & 80 \\
+ & 5 AQ 5 NAQ + & 0.934 & 1.000 & 0.966 & 0.912 & 99 & 80 \\
+\cline{1-8}
+\multirow[t]{11}{*}{GLM-4.7-Flash-30B} & 0 AQ 0 NAQ - & 0.553 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.712 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 99 & 80 \\
+ & 0 AQ 0 NAQ + & 0.629 $\pm$ 0.005 & 1.000 $\pm$ 0.000 & 0.772 $\pm$ 0.004 & 0.271 $\pm$ 0.015 & 99 & 80 \\
+ & 1 AQ 0 NAQ + & 0.640 $\pm$ 0.001 & 1.000 $\pm$ 0.000 & 0.781 $\pm$ 0.001 & 0.304 $\pm$ 0.004 & 99 & 80 \\
+ & 3 AQ 0 NAQ + & 0.644 $\pm$ 0.003 & 1.000 $\pm$ 0.000 & 0.784 $\pm$ 0.002 & 0.311 $\pm$ 0.005 & 99 & 79 \\
+ & 5 AQ 0 NAQ + & 0.644 $\pm$ 0.001 & 1.000 $\pm$ 0.000 & 0.784 $\pm$ 0.001 & 0.317 $\pm$ 0.004 & 99 & 80 \\
+ & 0 AQ 1 NAQ + & 0.872 $\pm$ 0.008 & 0.896 $\pm$ 0.003 & 0.884 $\pm$ 0.004 & 0.838 $\pm$ 0.013 & 99 & 80 \\
+ & 0 AQ 3 NAQ + & 0.887 $\pm$ 0.008 & 0.902 $\pm$ 0.007 & 0.895 $\pm$ 0.008 & 0.858 $\pm$ 0.011 & 99 & 80 \\
+ & 0 AQ 5 NAQ + & 0.890 $\pm$ 0.004 & 0.902 $\pm$ 0.009 & 0.896 $\pm$ 0.002 & 0.862 $\pm$ 0.007 & 99 & 80 \\
+ & 1 AQ 1 NAQ + & 0.737 $\pm$ 0.007 & 1.000 $\pm$ 0.000 & 0.849 $\pm$ 0.004 & 0.558 $\pm$ 0.015 & 99 & 80 \\
+ & 3 AQ 3 NAQ + & 0.772 $\pm$ 0.008 & 1.000 $\pm$ 0.000 & 0.871 $\pm$ 0.005 & 0.633 $\pm$ 0.017 & 99 & 80 \\
+ & 5 AQ 5 NAQ + & 0.780 $\pm$ 0.004 & 1.000 $\pm$ 0.000 & 0.876 $\pm$ 0.002 & 0.650 $\pm$ 0.007 & 99 & 80 \\
+\cline{1-8}
+\multirow[t]{11}{*}{Llama-3.3-70B-Instruct} & 0 AQ 0 NAQ - & 0.553 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.712 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 99 & 80 \\
+ & 0 AQ 0 NAQ + & 0.727 $\pm$ 0.001 & 0.993 $\pm$ 0.003 & 0.839 $\pm$ 0.002 & 0.537 $\pm$ 0.000 & 99 & 80 \\
+ & 1 AQ 0 NAQ + & 0.663 $\pm$ 0.001 & 1.000 $\pm$ 0.000 & 0.797 $\pm$ 0.001 & 0.371 $\pm$ 0.004 & 99 & 80 \\
+ & 3 AQ 0 NAQ + & 0.673 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.805 $\pm$ 0.000 & 0.400 $\pm$ 0.000 & 99 & 80 \\
+ & 5 AQ 0 NAQ + & 0.678 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.808 $\pm$ 0.000 & 0.412 $\pm$ 0.000 & 99 & 80 \\
+ & 0 AQ 1 NAQ + & 0.928 $\pm$ 0.000 & 0.909 $\pm$ 0.006 & 0.918 $\pm$ 0.003 & 0.912 $\pm$ 0.000 & 99 & 80 \\
+ & 0 AQ 3 NAQ + & 0.956 $\pm$ 0.000 & 0.869 $\pm$ 0.000 & 0.910 $\pm$ 0.000 & 0.950 $\pm$ 0.000 & 99 & 80 \\
+ & 0 AQ 5 NAQ + & 0.965 $\pm$ 0.000 & 0.842 $\pm$ 0.003 & 0.899 $\pm$ 0.002 & 0.963 $\pm$ 0.000 & 99 & 80 \\
+ & 1 AQ 1 NAQ + & 0.898 $\pm$ 0.000 & 0.980 $\pm$ 0.000 & 0.937 $\pm$ 0.000 & 0.863 $\pm$ 0.000 & 99 & 80 \\
+ & 3 AQ 3 NAQ + & 0.960 $\pm$ 0.000 & 0.980 $\pm$ 0.000 & 0.970 $\pm$ 0.000 & 0.950 $\pm$ 0.000 & 99 & 80 \\
+ & 5 AQ 5 NAQ + & 0.960 $\pm$ 0.000 & 0.980 $\pm$ 0.000 & 0.970 $\pm$ 0.000 & 0.950 $\pm$ 0.000 & 99 & 80 \\
+\cline{1-8}
+\multirow[t]{11}{*}{Apertus-v1.5-70B} & 0 AQ 0 NAQ - & 0.551 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.710 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 98 & 80 \\
+ & 0 AQ 0 NAQ + & 0.667 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.800 $\pm$ 0.000 & 0.388 $\pm$ 0.000 & 98 & 80 \\
+ & 1 AQ 0 NAQ + & 0.635 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.776 $\pm$ 0.000 & 0.287 $\pm$ 0.000 & 99 & 80 \\
+ & 3 AQ 0 NAQ + & 0.625 $\pm$ 0.001 & 1.000 $\pm$ 0.000 & 0.769 $\pm$ 0.001 & 0.258 $\pm$ 0.004 & 99 & 80 \\
+ & 5 AQ 0 NAQ + & 0.629 $\pm$ 0.001 & 1.000 $\pm$ 0.000 & 0.772 $\pm$ 0.001 & 0.271 $\pm$ 0.004 & 99 & 80 \\
+ & 0 AQ 1 NAQ + & 0.756 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.861 $\pm$ 0.000 & 0.600 $\pm$ 0.000 & 99 & 80 \\
+ & 0 AQ 3 NAQ + & 0.744 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.853 $\pm$ 0.000 & 0.575 $\pm$ 0.000 & 99 & 80 \\
+ & 0 AQ 5 NAQ + & 0.733 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.846 $\pm$ 0.000 & 0.550 $\pm$ 0.000 & 99 & 80 \\
+ & 1 AQ 1 NAQ + & 0.756 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.861 $\pm$ 0.000 & 0.600 $\pm$ 0.000 & 99 & 80 \\
+ & 3 AQ 3 NAQ + & 0.760 $\pm$ 0.002 & 1.000 $\pm$ 0.000 & 0.863 $\pm$ 0.001 & 0.608 $\pm$ 0.004 & 99 & 80 \\
+ & 5 AQ 5 NAQ + & 0.762 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 0.865 $\pm$ 0.000 & 0.613 $\pm$ 0.000 & 99 & 80 \\
+\cline{1-8}
+Majority Class & nan & 0.553 & 1.000 & 0.712 & 0.000 & 99 & 80 \\
+\cline{1-8}
+Random & nan & 0.553 & 0.500 & 0.525 & 0.500 & 99 & 80 \\
+\cline{1-8}
+\end{longtable}

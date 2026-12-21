@@ -1,7 +1,7 @@
 # Query Carefully Revisited
 
-Code for *"Query Carefully Revisited: Detecting Unanswerable Queries in Text-to-SQL Across
-Datasets and Models in Biomedicine"* (Saxer, Linzmeier, Fürst, Weiler, Stockinger), submitted to
+Code for *["Query Carefully Revisited: Detecting Unanswerable Queries in Text-to-SQL Across
+Datasets and Models in Biomedicine"](https://www.sciencedirect.com/science/article/pii/S0933365726002472)* (Saxer, Linzmeier, Fürst, Weiler, Stockinger), published in
 *Artificial Intelligence in Medicine*.
 
 Text-to-SQL systems let users query databases in natural language, but they can still generate a
@@ -49,27 +49,27 @@ data_analysis/             post-hoc analysis notebook; writes figures/ and latex
    research platform (model names of the form `org/model`), also set `CSCS_SERVING_API`. Ollama
    models (`name:tag`) are expected to be served locally on `http://localhost:11434`.
 
-3. **Data.** Place the following under `data/input/` (source files marked *cache* are optional —
-   they're computed from the corresponding source file on first use and written to that path):
+3. **Data.** The files under `data/input/` are stored with Git LFS; run `git lfs pull` to fetch them:
 
    | Dataset | File | Purpose |
    |---|---|---|
    | oncomx | `readable_schema.txt` | DB schema text included in the prompt |
-   | oncomx | `seed.json` | answerable few-shot source questions from [ScienceBenchmark Oncomx Seed](https://github.com/ckosten/sciencebenchmark_dataset/blob/master/oncomx/seed.json) |
-   | oncomx | `seed_embeddings.pkl` *(cache)* | embeddings of `seed.json` |
+   | oncomx | `seed_embeddings.pkl` | answerable few-shot questions with embeddings from [ScienceBenchmark Oncomx Seed](https://github.com/ckosten/sciencebenchmark_dataset/blob/master/oncomx/seed.json) |
    | oncomx | `unanswerable_questions.csv` | unanswerable few-shot source questions from [QuerryCarefully](https://github.com/JasminSaxer/QueryCarefully/blob/main/data/addtional/unanswerable_questions.csv)|
-   | oncomx | `unanswerables_embeddings.pkl` *(cache)* | embeddings of the above, and also the oncomx NAQ dev set |
+   | oncomx | `unanswerables_embeddings.pkl` | embeddings of the above, and also the oncomx NAQ dev set |
    | oncomx | `dev_with_embeddings.pkl` | oncomx AQ dev set with embeddings. Dev set from [ScienceBenchmark Oncomx Dev](https://github.com/ckosten/sciencebenchmark_dataset/blob/master/oncomx/dev.json)|
+   | oncomx | `dev_with_dbres.jsonl.gz` | oncomx AQ gold SQL and DB results for evaluation |
    | sm3 | `readable_schema.txt` | DB schema text included in the prompt |
    | sm3 | `raw/SM3_answerable_train.json` | answerable few-shot source questions |
-   | sm3 | `SM3_AQ_seed.pkl` *(cache)* | embeddings of the above |
-   | sm3 | `SM3_unanswerable_train.csv` | unanswerable few-shot source questions |
-   | sm3 | `SM3_NAQ_seed.pkl` *(cache)* | embeddings of the above |
+   | sm3 | `SM3_AQ_seed.pkl` | embeddings of the above (deduplicated) |
+   | sm3 | `raw/SM3_unanswerable_train.csv` | unanswerable few-shot source questions |
+   | sm3 | `SM3_NAQ_seed.pkl` | embeddings of the above and of the sm3 NAQ dev set |
    | sm3 | `SM3_AQ_sample_10perclass_with_embeddings.pkl` | sm3 AQ dev set |
+   | sm3 | `SM3_AQ_sample_10perclass_with_db_res.pkl` | sm3 AQ gold SQL and DB results for evaluation |
    | sm3 | `SM3_NAQ_with_embeddings.pkl` | sm3 NAQ dev set |
 
    `data/output/` is created automatically and holds `results.db`, `unanswerables_results.db`,
-   `query_cache.db` and evaluation stats per dataset.
+   `query_cache.db` and evaluation stats per dataset. The `.db` files are not included in this repo.
 
 ## Usage
 
@@ -82,6 +82,9 @@ python main.py '<model>' oncomx True    # oncomx, unanswerable questions
 python main.py '<model>' sm3 False      # sm3, answerable questions
 python main.py '<model>' sm3 True       # sm3, unanswerable questions
 ```
+
+By default only the 5-shot AQ + 5-shot NAQ + DNA configuration is run (3 times); uncomment the others
+in `options_to_run` in `main.py`.
 
 Omitting `dataset`/`unanswerable_qs` runs all four combinations for that model:
 
@@ -130,5 +133,23 @@ Score NAQ predictions (was the question correctly flagged "unanswerable question
 python src_result_anaylsis/evaluation_unanswerable_questions.py data/output/sm3/unanswerables_results.db -v
 ```
 
-Both scripts write a `..._detailed_stats.json` next to the results database, and support
-`--reset-evaluation` to clear stored scores and re-run from scratch.
+Both scripts write a `..._stats.json` next to the results database, and support
+`--reset-evaluation` to clear stored scores.
+
+## Citation
+
+If you use this repo, please cite our paper:
+
+```bibtex
+@article{SAXER2027103595,
+  title = {Query Carefully revisited: Detecting unanswerable queries in text-to-SQL across datasets and models in biomedicine},
+  author = {Jasmin Saxer and Luise Linzmeier and Jonathan Fürst and Andreas Weiler and Kurt Stockinger},
+  journal = {Artificial Intelligence in Medicine},
+  volume = {185},
+  pages = {103595},
+  year = {2027},
+  issn = {0933-3657},
+  doi = {10.1016/j.artmed.2026.103595},
+  url = {https://www.sciencedirect.com/science/article/pii/S0933365726002472}
+}
+```

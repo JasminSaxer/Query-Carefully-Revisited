@@ -10,3 +10,8 @@ pydantic
 psycopg2-binary
 sentence-transformers
 scikit-learn
+pyarrow
+jupyter
+matplotlib
+seaborn
+plotly
